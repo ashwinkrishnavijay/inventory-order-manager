@@ -1,9 +1,12 @@
 # Inventory & Order Management API Documentation
 
 ## Overview
-A production-ready Spring Boot REST API for managing products, categories, inventory levels, and customer orders with automated stock updates and transactional integrity.
+A Spring Boot REST API for managing products, categories, inventory levels, and customer orders with automated stock updates and transactional integrity.
 
-- **Base URL**: `http://localhost:8080/api`
+- **Live API base URL**: `https://inventory-order-manager.onrender.com/api`
+- **Live Swagger UI**: [Open the interactive API](https://inventory-order-manager.onrender.com/swagger-ui/index.html)
+- **Live OpenAPI JSON**: [https://inventory-order-manager.onrender.com/v3/api-docs](https://inventory-order-manager.onrender.com/v3/api-docs)
+- **Local Base URL**: `http://localhost:8080/api`
 - **Interactive Swagger UI**: `http://localhost:8080/swagger-ui.html`
 - **OpenAPI v3 JSON**: `http://localhost:8080/v3/api-docs`
 - **H2 Console (Dev)**: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:inventorydb`, User: `sa`, Password: blank)
@@ -22,7 +25,7 @@ A production-ready Spring Boot REST API for managing products, categories, inven
   "role": "ADMIN"
 }
 ```
-*(Roles: `ADMIN`, `USER` - defaults to `USER` if omitted)*
+*(Roles: `ADMIN`, `USER` - defaults to `USER` if omitted. Admin self-registration is for the educational demo only; production must restrict admin provisioning.)*
 
 ### 2. Login
 `POST /api/auth/login`
