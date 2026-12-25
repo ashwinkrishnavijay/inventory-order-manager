@@ -1,6 +1,22 @@
 # Inventory & Order Management API
 
-A secure, scalable Spring Boot 3 REST API for managing products, categories, inventory levels, and customer orders. The system automatically manages inventory stock levels across order placement, fulfillment, and cancellations with ACID transactional guarantees.
+A Spring Boot 3 REST API for managing products, categories, inventory levels, and customer orders. The system automatically manages inventory stock levels across order placement, fulfillment, and cancellations with ACID transactional guarantees.
+
+
+## Live Deployment (Render)
+
+- **Swagger UI:** [Open the live API](https://inventory-order-manager.onrender.com/swagger-ui/index.html)
+- **OpenAPI JSON:** [https://inventory-order-manager.onrender.com/v3/api-docs](https://inventory-order-manager.onrender.com/v3/api-docs)
+- **API Documentation:** [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
+- **Database:** PostgreSQL, with a dedicated inventory schema and environment-based credentials.
+
+### Evaluation walkthrough
+1. Register a test ADMIN account and authorize Swagger with the JWT. Create a category and an active product with stock.
+2. Register a separate USER account and authorize Swagger with that user's JWT. Browse products, place an order, and check order history.
+3. Verify inventory decrements when the order is confirmed, that an excessive order is rejected, and that cancellation restores stock.
+4. Test product search, category filters, price sorting, low-stock queries and pagination.
+
+This deployment is an educational demonstration with synthetic data. Admin self-registration is provided for evaluation; a production deployment should restrict administrator provisioning to an authenticated, approved workflow. Free Render instances can take time to wake, and the free PostgreSQL instance expires January 25, 2027. Do not use real customer data.
 
 ---
 
@@ -57,7 +73,7 @@ A secure, scalable Spring Boot 3 REST API for managing products, categories, inv
 
 ### Local Execution
 ```bash
-cd /Users/b/.gemini/antigravity/scratch/inventory-order-manager
+cd inventory-order-manager
 mvn clean test
 mvn spring-boot:run
 ```
